@@ -98,6 +98,7 @@ split-on-trailing-comma = false
 [tool.ruff.format]
 docstring-code-format = true
 skip-magic-trailing-comma = true
+exclude = ["tests/data/**"]
 
 # MYPY:
 [tool.mypy]

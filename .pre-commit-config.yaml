@@ -4,7 +4,7 @@ ci:
 
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.16.10
+    rev: f12be1ebaa5351c1fc76472de98db2c3446c8253  # v0.16.10
     hooks:
       # Run the formatter.
       - id: ruff-format
@@ -15,7 +15,7 @@ repos:
           - --unsafe-fixes
      # Does not have support for PEP 695 generics yet
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v2.4.0
+    rev: 2834ec6639549dd6796205c8f011dedcd587288b  # v2.4.0
     hooks:
       - id: mypy
         name: mypy
