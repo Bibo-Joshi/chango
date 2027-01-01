@@ -1,0 +1,5 @@
+highlights = "Bump `typer` to `~=0.35` and Adapt Documentation Setup Accordingly"
+[[pull_requests]]
+uid = "167"
+author_uids = ["Bibo-Joshi"]
+closes_threads = []
