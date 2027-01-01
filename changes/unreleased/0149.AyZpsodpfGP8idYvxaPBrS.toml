@@ -1,5 +1,5 @@
-highlights = "Bump sigstore/gh-action-sigstore-python from 3.3.0 to 3.4.0"
+internal = "Bump sigstore/gh-action-sigstore-python from 3.3.0 to 3.4.0"
 [[pull_requests]]
 uid = "149"
-author_uids = ["dependabot[bot]"]
+author_uids = ["depandabot"]
 closes_threads = []

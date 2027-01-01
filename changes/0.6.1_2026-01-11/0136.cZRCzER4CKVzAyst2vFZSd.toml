@@ -1,5 +1,5 @@
 internal = "Bump actions/setup-python from 6.0.0 to 6.1.0"
 [[pull_requests]]
 uid = "136"
-author_uids = ["dependabot[bot]"]
+author_uids = ["depandabot"]
 closes_threads = []

@@ -1,5 +1,5 @@
-highlights = "Bump pypa/gh-action-pypi-publish from 1.14.2 to 1.14.3"
+internal = "Bump pypa/gh-action-pypi-publish from 1.14.2 to 1.14.3"
 [[pull_requests]]
 uid = "165"
-author_uids = ["dependabot[bot]"]
+author_uids = ["depandabot"]
 closes_threads = []

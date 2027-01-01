@@ -1,5 +1,5 @@
-highlights = "Bump actions/upload-artifact from 6.0.0 to 7.0.0"
+internal = "Bump actions/upload-artifact from 6.0.0 to 7.0.0"
 [[pull_requests]]
 uid = "144"
-author_uids = ["dependabot[bot]"]
+author_uids = ["depandabot"]
 closes_threads = []

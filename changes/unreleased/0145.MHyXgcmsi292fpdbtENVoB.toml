@@ -1,5 +1,5 @@
-highlights = "Bump actions/download-artifact from 5.0.0 to 8.0.1"
+internal = "Bump actions/download-artifact from 5.0.0 to 8.0.1"
 [[pull_requests]]
 uid = "145"
-author_uids = ["dependabot[bot]"]
+author_uids = ["depandabot"]
 closes_threads = []

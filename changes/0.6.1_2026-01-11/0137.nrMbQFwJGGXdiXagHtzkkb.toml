@@ -1,5 +1,5 @@
 internal = "Update sphinx requirement from ~=8.1 to >=8.1,<10.0"
 [[pull_requests]]
 uid = "137"
-author_uids = ["dependabot[bot]"]
+author_uids = ["depandabot"]
 closes_threads = []
