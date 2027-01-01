@@ -5,7 +5,7 @@
 from pathlib import Path
 
 import pytest
-from click import UsageError
+import typer
 
 from chango.constants import MarkupLanguage
 from tests.cli.conftest import ReuseCliRunner
@@ -123,7 +123,7 @@ class TestReport:
         args = ["report", subcommand, "--uid", "1.2.3", "--output", output_path.as_posix()]
         result = cli.invoke(args=args)
 
-        assert result.check_exit_code(UsageError.exit_code)
+        assert result.check_exit_code(typer.BadParameter.exit_code)
         mock_chango_instance.load_version_note.assert_not_called()
 
     @pytest.mark.parametrize("subcommand", ["version", "history"], ids=["Version", "History"])
@@ -133,5 +133,5 @@ class TestReport:
             args.extend(["--uid", "1.2.3"])
         result = cli.invoke(args=args)
 
-        assert result.check_exit_code(UsageError.exit_code)
+        assert result.check_exit_code(typer.BadParameter.exit_code)
         mock_chango_instance.load_version_note.assert_not_called()

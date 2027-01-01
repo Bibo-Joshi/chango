@@ -5,7 +5,7 @@ from contextlib import nullcontext
 from pathlib import Path
 
 import pytest
-from click import UsageError
+import typer
 
 from tests.auxil.files import PROJECT_ROOT_PATH, data_path, temporary_chdir
 from tests.cli.conftest import ReuseCliRunner
@@ -39,7 +39,7 @@ class TestConfig:
     def test_show_path_not_found(self, cli: ReuseCliRunner):
         path = Path("nonexistent").absolute()
         result = cli.invoke(["config", "--path", str(path), "show"])
-        assert result.check_exit_code(UsageError.exit_code)
+        assert result.check_exit_code(typer.BadParameter.exit_code)
         assert f"File not found: {path!s}" in result.stderr
 
     def test_show_invalid_toml(self, cli: ReuseCliRunner, tmp_path):
@@ -48,7 +48,7 @@ class TestConfig:
 
         with temporary_chdir(tmp_path):
             result = cli.invoke(["config", "--path", str(path), "show"])
-            assert result.check_exit_code(UsageError.exit_code)
+            assert result.check_exit_code(typer.BadParameter.exit_code)
             assert "Failed to parse the configuration file" in result.stderr
 
     def test_show_no_chango_config(self, cli: ReuseCliRunner, tmp_path):
@@ -57,7 +57,7 @@ class TestConfig:
 
         with temporary_chdir(tmp_path):
             result = cli.invoke(["config", "--path", str(path), "show"])
-            assert result.check_exit_code(UsageError.exit_code)
+            assert result.check_exit_code(typer.BadParameter.exit_code)
             assert "No configuration found for chango" in result.stderr
 
     def test_validate_invalid_chango_config(self, cli: ReuseCliRunner, tmp_path):
@@ -66,7 +66,7 @@ class TestConfig:
 
         with temporary_chdir(tmp_path):
             result = cli.invoke(["config", "--path", str(path), "validate"])
-            assert result.check_exit_code(UsageError.exit_code)
+            assert result.check_exit_code(typer.BadParameter.exit_code)
             assert f"Validation of config file at {path!s} failed:" in result.stderr
 
     def test_validate_import_error(self, cli: ReuseCliRunner, tmp_path):
@@ -78,7 +78,7 @@ class TestConfig:
 
         with temporary_chdir(tmp_path):
             result = cli.invoke(["config", "--path", str(path), "validate"])
-            assert result.check_exit_code(UsageError.exit_code)
+            assert result.check_exit_code(typer.BadParameter.exit_code)
             assert "importing the ChanGo instance failed" in result.stderr
 
     def test_validate_success(self, cli: ReuseCliRunner):

@@ -1,11 +1,9 @@
-import os
 import re
 import sys
 import tomllib
 import typing
 from pathlib import Path
 
-import click
 from docutils.nodes import Node, reference
 from sphinx.addnodes import pending_xref
 from sphinx.application import Sphinx
@@ -31,7 +29,7 @@ extensions = [
     "sphinx.ext.autodoc",
     "sphinx.ext.intersphinx",
     "sphinx.ext.napoleon",
-    "sphinx_click",
+    "sphinxcontrib.typer",
     "sphinx_copybutton",
     "sphinx_paramlinks",
     "chango.sphinx_ext",
@@ -108,14 +106,6 @@ html_favicon = "../../logo/chango_icon.ico"
 
 
 # Due to Sphinx behaviour, these imports only work when imported here, not at top of module.
-from docs.auxil.rich_to_rst import RichConverter  # noqa: E402
-
-
-def convert_rich_to_rst(_: Sphinx, __: click.Context, lines: list[str]) -> None:
-    converter = RichConverter("\n".join(lines))
-    converter.parse_rich_text()
-    lines[:] = converter.render_rst_text().split("\n")
-
 
 _TYPE_VAR_PATTERN = re.compile(r"typing\.([A-Z][a-zA-Z]*)")
 
@@ -140,26 +130,5 @@ def missing_reference(
     return link_node
 
 
-def config_inited(_: Sphinx, __: dict[str, str]) -> None:
-    # for usage in _cli.__init__
-    os.environ["SPHINX_BUILD"] = "True"
-
-
 def setup(app: Sphinx) -> None:
-    app.connect("config-inited", config_inited)
     app.connect("missing-reference", missing_reference)
-
-    # We use the hooks defined by sphinx-click to convert python-rich syntax to rst
-    # See also https://sphinx-click.readthedocs.io/en/latest/usage/#events.
-    # This is a relatively sane way to have nice rendering both in the CLI and in the HTML
-    # documentation. Doing conversion for computing the documentation is preferable to doing
-    # conversions for the CLI as the latter would impact the CLI performance
-    for event in [
-        "sphinx-click-process-description",
-        "sphinx-click-process-usage",
-        "sphinx-click-process-options",
-        "sphinx-click-process-arguments",
-        "sphinx-click-process-envvars",
-        "sphinx-click-process-epilog",
-    ]:
-        app.connect(event, convert_rich_to_rst)

@@ -1,7 +1,10 @@
 CLI
 ===
 
-.. click:: chango._cli:_typer_click_object
+.. typer:: chango._cli.app
    :prog: chango
-   :nested: full
+   :make-sections:
+   :show-nested:
+   :markup-mode: rich
+   :width: 90
     

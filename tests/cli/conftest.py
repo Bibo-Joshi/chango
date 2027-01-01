@@ -7,7 +7,6 @@ from collections.abc import Mapping, Sequence
 from typing import IO, Any, Literal
 
 import pytest
-from click.testing import Result
 from typer import Typer
 from typer.testing import CliRunner
 
@@ -16,7 +15,7 @@ from chango._cli import app as chango_app
 
 
 class CLIResult:
-    def __init__(self, result: Result) -> None:
+    def __init__(self, result) -> None:
         self._result = result
 
     def __getattr__(self, name: str) -> Any:
