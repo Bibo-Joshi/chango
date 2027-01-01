@@ -1,5 +1,5 @@
-highlights = "Bump github/codeql-action from 3.30.5 to 4.35.1"
+internal = "Bump github/codeql-action from 3.30.5 to 4.35.1"
 [[pull_requests]]
 uid = "142"
-author_uids = ["dependabot[bot]"]
+author_uids = ["depandabot"]
 closes_threads = []

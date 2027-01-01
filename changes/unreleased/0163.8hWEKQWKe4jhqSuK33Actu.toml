@@ -1,5 +1,5 @@
-highlights = "Bump astral-sh/setup-uv from 10.2.0 to 10.4.2"
+internal = "Bump astral-sh/setup-uv from 10.2.0 to 10.4.2"
 [[pull_requests]]
 uid = "163"
-author_uids = ["dependabot[bot]"]
+author_uids = ["depandabot"]
 closes_threads = []
