@@ -9,7 +9,7 @@ repos:
       # Run the formatter.
       - id: ruff-format
       # Run the linter.
-      - id: ruff
+      - id: ruff-check
         args:
           - --fix
           - --unsafe-fixes
